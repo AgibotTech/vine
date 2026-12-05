@@ -4,5 +4,8 @@ RSS2026_RL_for_VLA_preprint_v0.zip
 
 # 系统与临时
 .DS_Store
+*.precompress.bak
+*.nofast.bak
+*_full.hevc.bak
 
 # 论文源文件不推送；images/ 下可放 teaser.png、final result PDF 等
