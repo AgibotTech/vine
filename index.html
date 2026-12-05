@@ -165,14 +165,14 @@
       <h2>Experiments</h2>
       <h3 class="subsection-title" id="real-world-experiments">Real-World Experiments</h3>
       <p class="section-desc">Real-world manipulation with <strong>VINE</strong>, from precise insertion to dual-arm and tabletop tasks.</p>
-      <div class="real-world-showcase" aria-label="Four real-world manipulation demonstrations">
+      <div class="real-world-showcase" aria-label="Six real-world manipulation demonstrations">
         <figure>
           <video src="videos/screw_insertion.mp4?v=20260710-1620" poster="images/real_world/screw_insertion.jpg" aria-label="Screw insertion" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>Screw insertion</strong><span>Training time: <strong class="training-result">VINE — 5 min</strong> vs. HIL-SERL — 1 h.</span></figcaption>
         </figure>
         <figure>
-          <video src="videos/insertion.mp4" poster="images/real_world/insertion.jpg" aria-label="Plug insertion" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
-          <figcaption><strong>Plug insertion</strong><span>Training time: <strong class="training-result">VINE — 20 min</strong> vs. HIL-SERL — 1 h 40 min.</span></figcaption>
+          <video src="videos/insertion.mp4" poster="images/real_world/insertion.jpg" aria-label="Chip placement" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Chip placement</strong><span>Training time: <strong class="training-result">VINE — 20 min</strong> vs. HIL-SERL — 1 h 40 min.</span></figcaption>
         </figure>
         <figure>
           <video src="videos/real_world/VID_20260818_154320.mp4" poster="images/real_world/VID_20260818_154320.jpg" aria-label="Dual-arm panel pressing" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
@@ -181,6 +181,14 @@
         <figure>
           <video src="videos/real_world/VID20260810171452.mp4" poster="images/real_world/VID20260810171452.jpg" aria-label="Long-horizon phone packing pick and place" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>Long-horizon phone packing pick and place</strong><span>Online RL: <strong class="training-result">VINE-π<sub>0.5</sub> — 5 h</strong>; success rate: <strong>30% → 70%</strong>. PPO success rate: <strong>30% → 40%</strong>.</span></figcaption>
+        </figure>
+        <figure>
+          <video src="videos/real_world/chip_placement_eval.mp4?v=20261205" poster="images/real_world/chip_placement_eval.jpg" aria-label="Chip placement evaluation" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Chip placement</strong><span>Evaluation rollout with <strong class="training-result">VINE</strong> after online RL.</span></figcaption>
+        </figure>
+        <figure>
+          <video src="videos/real_world/phone_assembly.mp4?v=20261205" poster="images/real_world/phone_assembly.jpg" aria-label="Phone assembly" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Phone assembly</strong><span>Online RL with <strong class="training-result">VINE-π<sub>0.5</sub></strong> on multi-step accessory placement.</span></figcaption>
         </figure>
       </div>
 
