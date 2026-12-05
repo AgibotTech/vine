@@ -4,16 +4,15 @@ Template project page for **VINE**. Deployed at **`/vine`** (GitHub Pages projec
 
 ## Local Preview
 
-From this directory:
+Use **`serve.py`** so long MP4s support scrubbing (plain `python3 -m http.server` does not send HTTP range responses on all setups):
 
 ```bash
-python -m http.server 8000
+python3 serve.py -p 8000
 ```
 
-Open **http://localhost:8000** — note that asset paths use `/vine/`, so for full local preview either:
+Open **http://localhost:8000**.
 
-- serve from a parent setup that maps `/vine/` to this folder, or
-- temporarily change paths from `/vine/...` to relative (`style.css`, `images/...`).
+Supplement pages (Jacobian / toy sampler figures): `toy-samplers.html`, `toy-samplers-sde-reg.html`.
 
 ## Page Structure
 

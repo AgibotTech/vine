@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>VINE — Toy sampler comparison</title>
+  <link rel="stylesheet" href="style.css?v=20260915-visual-details" />
+  <link rel="preload" as="image" type="image/webp" href="images/td3bc_step50_jacobian_row_1x6.webp" />
+  <style>
+    .toy-samplers-header {
+      margin-bottom: 0.75rem;
+      padding: 0.5rem 0;
+    }
+    .toy-samplers-main {
+      max-width: min(98vw, 1520px);
+      padding-top: 0.25rem;
+      padding-bottom: 2rem;
+    }
+    .supp-figure {
+      margin: 0;
+    }
+    .supp-figure img {
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header toy-samplers-header">
+    <div class="container">
+      <span class="venue">VINE</span>
+    </div>
+  </header>
+
+  <main class="container toy-samplers-main">
+    <figure class="hero-figure overview-figure supp-figure">
+      <picture>
+        <source
+          type="image/webp"
+          srcset="images/td3bc_step50_jacobian_row_1x6.webp"
+        />
+        <img
+          src="images/td3bc_step50_jacobian_row_1x6.png"
+          width="1600"
+          height="348"
+          alt="Jacobian and toy five-mode rollouts comparing FM ODE, SDE, DDPM, and VINE."
+          decoding="async"
+          fetchpriority="high"
+        />
+      </picture>
+      <p class="caption">
+        2D offline RL toy (TD3+BC). (a) Mean
+        <span class="algo-math">|∂<var>x</var><sub>k+1</sub>/∂<var>x</var><sub>k</sub>|<sub>2</sub></span>
+        along a denoising rollout vs. step <span class="algo-math">k</span> (8 training seeds; shaded 95% intervals, denoising step <span class="algo-math">K</span> = 10).
+        (b–f) Rollouts on the plane for checkpoint under the same training step: FM ODE (<span class="algo-math">σ</span>=0), Euler SDE (<span class="algo-math">σ</span>=0.5, 1.0), DDPM, and <strong>VINE</strong> (stochastic samples and a deterministic path; corner text is success rate to the target endpoint).
+      </p>
+    </figure>
+  </main>
+</body>
+</html>

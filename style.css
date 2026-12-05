@@ -1278,6 +1278,12 @@ summary:focus-visible {
   vertical-align: top;
 }
 
+/* Keep native controls (scrub bar) interactive; parent layouts use overflow: hidden. */
+figure video {
+  pointer-events: auto;
+  touch-action: manipulation;
+}
+
 .media-row figure img {
   display: block;
   width: 100%;

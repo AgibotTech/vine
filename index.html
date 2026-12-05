@@ -179,8 +179,8 @@
           <figcaption><strong>Dual-arm panel pressing</strong><span>Training time: <strong class="training-result">VINE — 1 h 1 min</strong> vs. HIL-SERL — 2 h 2 min.</span></figcaption>
         </figure>
         <figure>
-          <video src="videos/real_world/VID20260810171452.mp4" poster="images/real_world/VID20260810171452.jpg" aria-label="Material placement" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
-          <figcaption><strong>Material placement</strong><span>Online RL: <strong class="training-result">VINE-π<sub>0.5</sub> — 5 h</strong>; success rate: <strong>30% → 70%</strong>.</span></figcaption>
+          <video src="videos/real_world/VID20260810171452.mp4" poster="images/real_world/VID20260810171452.jpg" aria-label="Long-horizon phone packing pick and place" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Long-horizon phone packing pick and place</strong><span>Online RL: <strong class="training-result">VINE-π<sub>0.5</sub> — 5 h</strong>; success rate: <strong>30% → 70%</strong>. PPO success rate: <strong>30% → 40%</strong>.</span></figcaption>
         </figure>
       </div>
 
@@ -192,11 +192,11 @@
       <h4 class="demo-row-title">VINE Success Cases</h4>
       <div class="media-row-scroll" aria-label="VINE success rollout clips">
         <figure>
-          <video src="videos/vine_success/vine2_23m34s_23m40s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/vine_success/vine2_23m34s_23m40s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>VINE success case.</strong> The policy aligns the plug and completes the insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/vine_success/vine2_27m44s_27m49s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/vine_success/vine2_27m44s_27m49s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>VINE success case.</strong> Another successful rollout with stable contact-rich insertion.</figcaption>
         </figure>
       </div>
@@ -204,19 +204,19 @@
       <h4 class="demo-row-title">Baseline Failure Cases</h4>
       <div class="media-row-scroll" aria-label="Baseline failure rollout clips">
         <figure>
-          <video src="videos/baseline_failure/sac-flow0706-eval_first29s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/sac-flow0706-eval_first29s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>SAC-Flow failure case.</strong> The policy approaches the socket but cannot complete the insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/baseline_failure/rlt-eval_58s-1m17s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/rlt-eval_58s-1m17s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>RLT failure case.</strong> The rollout stalls before achieving a stable insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/baseline_failure/expo_eval_3m24s-3m45s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/expo_eval_3m24s-3m45s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>EXPO failure case.</strong> The policy misses the precise alignment needed for contact-rich insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/baseline_failure/dsrl_3m27s-3m55s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/dsrl_3m27s-3m55s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>DSRL failure case.</strong> The robot fails to recover from misalignment during insertion.</figcaption>
         </figure>
       </div>
@@ -224,7 +224,7 @@
       <p class="section-desc">This recording shows VINE training on real-world socket insertion. A human operator can intervene during autonomous execution and provide corrective actions. The evaluation below reports task success, online training time, and intervention frequency separately.</p>
       <div class="video-progression">
         <figure>
-          <video src="videos/vine_fromscratch.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/vine_fromscratch.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption>Online RL training with <strong>VINE</strong> on real-world socket insertion.</figcaption>
         </figure>
         <table class="metric-table" aria-label="Real-world socket insertion protocol">
@@ -599,19 +599,33 @@ Success is measured over 20 evaluation trials. Human-intervention ratio is the f
       var isToy = v.matches('.td3bc-comparison video');
       var inView = !('IntersectionObserver' in window);
       var restartTimer = null;
+      var userHoldAutoplay = false;
+      var resumeAfterSeek = false;
       v.loop = !isToy;
       v.defaultMuted = true;
       v.muted = true;
       v.volume = 0;
       v.autoplay = true;
       v.playsInline = true;
+      v.setAttribute('preload', v.getAttribute('preload') || 'metadata');
 
       function forceMute() {
         v.muted = true;
         v.volume = 0;
       }
 
+      function ensureSeekable() {
+        if (v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return;
+        if (v.preload !== 'auto') v.preload = 'auto';
+        if (v.networkState === HTMLMediaElement.NETWORK_EMPTY) v.load();
+      }
+
+      function autoplayAllowed() {
+        return !userHoldAutoplay && !v.seeking;
+      }
+
       function tryPlay() {
+        if (!autoplayAllowed()) return;
         if (isToy && (!inView || restartTimer !== null)) return;
         if (isToy && v.ended) v.currentTime = 0;
         forceMute();
@@ -625,6 +639,14 @@ Success is measured over 20 evaluation trials. Human-intervention ratio is the f
         }
       }
 
+      function onUserControlStart() {
+        userHoldAutoplay = true;
+        ensureSeekable();
+        cancelRestart();
+      }
+
+      v.addEventListener('pointerdown', onUserControlStart);
+      v.addEventListener('keydown', onUserControlStart);
       v.addEventListener('volumechange', forceMute);
       v.addEventListener('play', function() {
         forceMute();
@@ -633,19 +655,28 @@ Success is measured over 20 evaluation trials. Human-intervention ratio is the f
           if (!inView) v.pause();
         }
       });
-      if (isToy) v.addEventListener('seeking', cancelRestart);
+      v.addEventListener('pause', function() {
+        if (!v.seeking && !v.ended) userHoldAutoplay = true;
+      });
+      v.addEventListener('seeking', function() {
+        onUserControlStart();
+        resumeAfterSeek = !v.paused && !v.ended;
+      });
+      v.addEventListener('seeked', function() {
+        if (resumeAfterSeek && v.paused) {
+          v.play().catch(function() {});
+        }
+        resumeAfterSeek = false;
+        if (!v.paused) userHoldAutoplay = false;
+      });
       v.addEventListener('loadedmetadata', forceMute);
       v.addEventListener('ended', function() {
-        if (isToy) {
-          cancelRestart();
-          restartTimer = setTimeout(function() {
-            restartTimer = null;
-            tryPlay();
-          }, 2000);
-        } else {
-          v.currentTime = 0;
+        if (!isToy) return;
+        cancelRestart();
+        restartTimer = setTimeout(function() {
+          restartTimer = null;
           tryPlay();
-        }
+        }, 2000);
       });
 
       if ('IntersectionObserver' in window) {
