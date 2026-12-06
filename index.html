@@ -41,7 +41,7 @@
 
     <div class="action-links">
       <a href="https://arxiv.org/pdf/2607.10369" class="btn btn-primary">📄 Paper </a>
-      <a href="https://github.com/AgibotTech/vine-code" class="btn btn-secondary">💻 Code (Coming Soon)</a>
+      <a href="https://github.com/AgibotTech/vine-code" class="btn btn-secondary">💻 Code</a>
     </div>
 
     <section class="abstract">
@@ -52,6 +52,37 @@
       <div class="hero-figure overview-figure">
         <img src="images/vine_overview.png" alt="VINE overview: stable end-to-end value-gradient fine-tuning for flow-matching policies." loading="eager" onerror="this.src='https://placehold.co/960x400/1a1a2e/eee?text=VINE+Overview'; this.onerror=null;" />
         <p class="caption"><strong>VINE</strong> reconstructs intermediate sampling states with fresh Gaussian noise, while propagating value gradients through the full iterative generation chain.</p>
+      </div>
+    </section>
+
+    <section class="task-demos-and-results" id="real-world-experiments">
+      <h2>Real-World Experiments</h2>
+      <p class="section-desc">Real-world manipulation with <strong>VINE</strong>, from precise insertion to dual-arm and tabletop tasks.</p>
+      <div class="real-world-showcase" aria-label="Six real-world manipulation demonstrations">
+        <figure>
+          <video src="videos/screw_insertion.mp4?v=20260710-1620" poster="images/real_world/screw_insertion.webp" aria-label="Screw insertion" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Screw insertion</strong><span>Training time: <strong class="training-result">VINE — 5 min</strong> vs. HIL-SERL — 1 h.</span></figcaption>
+        </figure>
+        <figure>
+          <video src="videos/insertion.mp4?v=20261205-last3m" poster="images/real_world/insertion.webp" aria-label="Chip placement" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Chip placement</strong><span>Training time: <strong class="training-result">VINE — 20 min</strong> vs. HIL-SERL — 1 h 40 min.</span></figcaption>
+        </figure>
+        <figure>
+          <video src="videos/real_world/VID_20260818_154320.mp4" poster="images/real_world/VID_20260818_154320.webp" aria-label="Dual-arm panel pressing" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Dual-arm panel pressing</strong><span>Training time: <strong class="training-result">VINE — 1 h 1 min</strong> vs. HIL-SERL — 2 h 2 min.</span></figcaption>
+        </figure>
+        <figure>
+          <video src="videos/real_world/VID20260810171452.mp4" poster="images/real_world/VID20260810171452.webp" aria-label="Long-horizon phone packing pick and place" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Long-horizon phone packing pick and place</strong><span>Online RL: <strong class="training-result">VINE-π<sub>0.5</sub> — 5 h</strong>; success rate: <strong>30% → 70%</strong>. PPO success rate: <strong>30% → 40%</strong>.</span></figcaption>
+        </figure>
+        <figure>
+          <video src="videos/real_world/chip_placement_eval.mp4?v=20261205" poster="images/real_world/chip_placement_eval.webp" aria-label="Towel folding" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Towel folding</strong><span>Evaluation rollout with <strong class="training-result">VINE</strong> after online RL.</span></figcaption>
+        </figure>
+        <figure>
+          <video src="videos/real_world/phone_assembly.mp4?v=20261205" poster="images/real_world/phone_assembly.webp" aria-label="Placing phone on quality inspection machine" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
+          <figcaption><strong>Placing phone on quality inspection machine</strong><span>Online RL with <strong class="training-result">VINE-π<sub>0.5</sub></strong> on multi-step placement.</span></figcaption>
+        </figure>
       </div>
     </section>
 
@@ -117,19 +148,19 @@
               <th scope="row">BC</th>
               <td data-label="DDPM">
                 <figure>
-                  <video src="videos/td3bc_experiments/ddpm_bc.mp4?v=20260709-2230" aria-label="DDPM after behavior cloning" controls muted playsinline autoplay disablePictureInPicture preload="metadata"></video>
+                  <video src="videos/td3bc_experiments/ddpm_bc.mp4?v=20260709-2230" aria-label="DDPM after behavior cloning" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
                   <figcaption>Diffusion policy after behavior cloning.</figcaption>
                 </figure>
               </td>
               <td data-label="Flow Matching (Euler)">
                 <figure>
-                  <video src="videos/td3bc_experiments/fm_bc.mp4?v=20260709-2230" aria-label="Flow Matching with Euler sampling after behavior cloning" controls muted playsinline autoplay disablePictureInPicture preload="metadata"></video>
+                  <video src="videos/td3bc_experiments/fm_bc.mp4?v=20260709-2230" aria-label="Flow Matching with Euler sampling after behavior cloning" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
                   <figcaption>Flow-matching policy with Euler sampling after behavior cloning.</figcaption>
                 </figure>
               </td>
               <td data-label="VINE">
                 <figure>
-                  <video src="videos/td3bc_experiments/vine_bc.mp4?v=20260709-2230" aria-label="VINE sampling after behavior cloning" controls muted playsinline autoplay disablePictureInPicture preload="metadata"></video>
+                  <video src="videos/td3bc_experiments/vine_bc.mp4?v=20260709-2230" aria-label="VINE sampling after behavior cloning" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
                   <figcaption>Flow-matching policy with <strong>VINE</strong> sampling after behavior cloning.</figcaption>
                 </figure>
               </td>
@@ -138,19 +169,19 @@
               <th scope="row">RL</th>
               <td data-label="DDPM">
                 <figure>
-                  <video src="videos/td3bc_experiments/ddpm_rl.mp4?v=20260709-2230" aria-label="DDPM after TD3+BC fine-tuning" controls muted playsinline autoplay disablePictureInPicture preload="metadata"></video>
+                  <video src="videos/td3bc_experiments/ddpm_rl.mp4?v=20260709-2230" aria-label="DDPM after TD3+BC fine-tuning" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
                   <figcaption>Diffusion policy after value-gradient fine-tuning.</figcaption>
                 </figure>
               </td>
               <td data-label="Flow Matching (Euler)">
                 <figure>
-                  <video src="videos/td3bc_experiments/fm_rl.mp4?v=20260709-2230" aria-label="Flow Matching with Euler sampling after TD3+BC fine-tuning" controls muted playsinline autoplay disablePictureInPicture preload="metadata"></video>
+                  <video src="videos/td3bc_experiments/fm_rl.mp4?v=20260709-2230" aria-label="Flow Matching with Euler sampling after TD3+BC fine-tuning" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
                   <figcaption>Flow-matching policy with Euler sampling after fine-tuning.</figcaption>
                 </figure>
               </td>
               <td data-label="VINE">
                 <figure>
-                  <video src="videos/td3bc_experiments/vine_rl.mp4?v=20260709-2230" aria-label="VINE after TD3+BC fine-tuning" controls muted playsinline autoplay disablePictureInPicture preload="metadata"></video>
+                  <video src="videos/td3bc_experiments/vine_rl.mp4?v=20260709-2230" aria-label="VINE after TD3+BC fine-tuning" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
                   <figcaption><strong>VINE</strong> policy after value-gradient fine-tuning.</figcaption>
                 </figure>
               </td>
@@ -163,27 +194,6 @@
 
     <section class="task-demos-and-results" id="experiments">
       <h2>Experiments</h2>
-      <h3 class="subsection-title" id="real-world-experiments">Real-World Experiments</h3>
-      <p class="section-desc">Real-world manipulation with <strong>VINE</strong>, from precise insertion to dual-arm and tabletop tasks.</p>
-      <div class="real-world-showcase" aria-label="Four real-world manipulation demonstrations">
-        <figure>
-          <video src="videos/screw_insertion.mp4?v=20260710-1620" poster="images/real_world/screw_insertion.jpg" aria-label="Screw insertion" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
-          <figcaption><strong>Screw insertion</strong><span>Training time: <strong class="training-result">VINE — 5 min</strong> vs. HIL-SERL — 1 h.</span></figcaption>
-        </figure>
-        <figure>
-          <video src="videos/insertion.mp4" poster="images/real_world/insertion.jpg" aria-label="Plug insertion" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
-          <figcaption><strong>Plug insertion</strong><span>Training time: <strong class="training-result">VINE — 20 min</strong> vs. HIL-SERL — 1 h 40 min.</span></figcaption>
-        </figure>
-        <figure>
-          <video src="videos/real_world/VID_20260818_154320.mp4" poster="images/real_world/VID_20260818_154320.jpg" aria-label="Dual-arm panel pressing" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
-          <figcaption><strong>Dual-arm panel pressing</strong><span>Training time: <strong class="training-result">VINE — 1 h 1 min</strong> vs. HIL-SERL — 2 h 2 min.</span></figcaption>
-        </figure>
-        <figure>
-          <video src="videos/real_world/VID20260810171452.mp4" poster="images/real_world/VID20260810171452.jpg" aria-label="Material placement" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
-          <figcaption><strong>Material placement</strong><span>Online RL: <strong class="training-result">VINE-π<sub>0.5</sub> — 5 h</strong>; success rate: <strong>30% → 70%</strong>.</span></figcaption>
-        </figure>
-      </div>
-
       <h3 class="subsection-title">Online Real-World Socket Insertion</h3>
       <p class="section-desc">The robot must pick up a plug from the table and insert it into a fixed socket. All methods use images and proprioceptive observations to predict low-level actions or action chunks; human operators may intervene and provide corrective actions during online training. After <strong>20 minutes of online RL</strong>, VINE succeeds in <strong>20/20 evaluation trials</strong> and has a <strong>19.2%</strong> human-intervention ratio.</p>
       <h3 class="subsection-title">Real-World Rollout Comparison</h3>
@@ -192,11 +202,11 @@
       <h4 class="demo-row-title">VINE Success Cases</h4>
       <div class="media-row-scroll" aria-label="VINE success rollout clips">
         <figure>
-          <video src="videos/vine_success/vine2_23m34s_23m40s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/vine_success/vine2_23m34s_23m40s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>VINE success case.</strong> The policy aligns the plug and completes the insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/vine_success/vine2_27m44s_27m49s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/vine_success/vine2_27m44s_27m49s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>VINE success case.</strong> Another successful rollout with stable contact-rich insertion.</figcaption>
         </figure>
       </div>
@@ -204,19 +214,19 @@
       <h4 class="demo-row-title">Baseline Failure Cases</h4>
       <div class="media-row-scroll" aria-label="Baseline failure rollout clips">
         <figure>
-          <video src="videos/baseline_failure/sac-flow0706-eval_first29s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/sac-flow0706-eval_first29s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>SAC-Flow failure case.</strong> The policy approaches the socket but cannot complete the insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/baseline_failure/rlt-eval_58s-1m17s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/rlt-eval_58s-1m17s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>RLT failure case.</strong> The rollout stalls before achieving a stable insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/baseline_failure/expo_eval_3m24s-3m45s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/expo_eval_3m24s-3m45s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>EXPO failure case.</strong> The policy misses the precise alignment needed for contact-rich insertion.</figcaption>
         </figure>
         <figure>
-          <video src="videos/baseline_failure/dsrl_3m27s-3m55s.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/baseline_failure/dsrl_3m27s-3m55s.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption><strong>DSRL failure case.</strong> The robot fails to recover from misalignment during insertion.</figcaption>
         </figure>
       </div>
@@ -224,7 +234,7 @@
       <p class="section-desc">This recording shows VINE training on real-world socket insertion. A human operator can intervene during autonomous execution and provide corrective actions. The evaluation below reports task success, online training time, and intervention frequency separately.</p>
       <div class="video-progression">
         <figure>
-          <video src="videos/vine_fromscratch.mp4" controls muted loop playsinline autoplay disablePictureInPicture></video>
+          <video src="videos/vine_fromscratch.mp4" controls muted loop playsinline autoplay disablePictureInPicture preload="metadata"></video>
           <figcaption>Online RL training with <strong>VINE</strong> on real-world socket insertion.</figcaption>
         </figure>
         <table class="metric-table" aria-label="Real-world socket insertion protocol">
@@ -599,19 +609,38 @@ Success is measured over 20 evaluation trials. Human-intervention ratio is the f
       var isToy = v.matches('.td3bc-comparison video');
       var inView = !('IntersectionObserver' in window);
       var restartTimer = null;
-      v.loop = !isToy;
+      var userHoldAutoplay = false;
+      var resumeAfterSeek = false;
+      v.loop = true;
       v.defaultMuted = true;
-      v.muted = true;
-      v.volume = 0;
       v.autoplay = true;
       v.playsInline = true;
+      v.setAttribute('loop', '');
+      v.setAttribute('autoplay', '');
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('preload', v.getAttribute('preload') || 'metadata');
 
       function forceMute() {
         v.muted = true;
+        v.defaultMuted = true;
         v.volume = 0;
       }
 
+      forceMute();
+
+      function ensureSeekable() {
+        if (v.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) return;
+        if (v.preload !== 'auto') v.preload = 'auto';
+        if (v.networkState === HTMLMediaElement.NETWORK_EMPTY) v.load();
+      }
+
+      function autoplayAllowed() {
+        return !userHoldAutoplay && !v.seeking;
+      }
+
       function tryPlay() {
+        if (!autoplayAllowed()) return;
         if (isToy && (!inView || restartTimer !== null)) return;
         if (isToy && v.ended) v.currentTime = 0;
         forceMute();
@@ -625,7 +654,18 @@ Success is measured over 20 evaluation trials. Human-intervention ratio is the f
         }
       }
 
+      function onUserControlStart() {
+        userHoldAutoplay = true;
+        ensureSeekable();
+        cancelRestart();
+      }
+
+      v.addEventListener('pointerdown', onUserControlStart);
+      v.addEventListener('keydown', onUserControlStart);
       v.addEventListener('volumechange', forceMute);
+      ['loadeddata', 'loadedmetadata', 'canplay', 'playing', 'seeked', 'ratechange'].forEach(function(evt) {
+        v.addEventListener(evt, forceMute);
+      });
       v.addEventListener('play', function() {
         forceMute();
         if (isToy) {
@@ -633,19 +673,25 @@ Success is measured over 20 evaluation trials. Human-intervention ratio is the f
           if (!inView) v.pause();
         }
       });
-      if (isToy) v.addEventListener('seeking', cancelRestart);
-      v.addEventListener('loadedmetadata', forceMute);
-      v.addEventListener('ended', function() {
-        if (isToy) {
-          cancelRestart();
-          restartTimer = setTimeout(function() {
-            restartTimer = null;
-            tryPlay();
-          }, 2000);
-        } else {
-          v.currentTime = 0;
-          tryPlay();
+      v.addEventListener('pause', function() {
+        if (!v.seeking && !v.ended) userHoldAutoplay = true;
+      });
+      v.addEventListener('seeking', function() {
+        onUserControlStart();
+        resumeAfterSeek = !v.paused && !v.ended;
+      });
+      v.addEventListener('seeked', function() {
+        if (resumeAfterSeek && v.paused) {
+          v.play().catch(function() {});
         }
+        resumeAfterSeek = false;
+        if (!v.paused) userHoldAutoplay = false;
+      });
+      v.addEventListener('ended', function() {
+        if (userHoldAutoplay) return;
+        cancelRestart();
+        v.currentTime = 0;
+        tryPlay();
       });
 
       if ('IntersectionObserver' in window) {
